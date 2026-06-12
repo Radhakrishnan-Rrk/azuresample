@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyPulse — Live Weather Dashboard</title>
+  <meta name="description" content="A beautiful real-time weather dashboard with 7-day forecasts, powered by Open-Meteo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated background blobs -->
+  <div class="bg-animation">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header" id="header">
+      <div class="logo">
+        <span class="logo-icon">⛅</span>
+        <h1 class="logo-text">Sky<span>Pulse</span></h1>
+      </div>
+      <div class="search-wrapper" id="search-wrapper">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input
+            type="text"
+            id="city-input"
+            class="search-input"
+            placeholder="Search any city…"
+            autocomplete="off"
+          />
+          <button id="search-btn" class="search-btn" aria-label="Search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </button>
+        </div>
+        <!-- Autocomplete dropdown -->
+        <ul id="suggestions" class="suggestions hidden"></ul>
+      </div>
+    </header>
+
+    <!-- Loading state -->
+    <div id="loader" class="loader hidden">
+      <div class="spinner"></div>
+      <p>Fetching weather data…</p>
+    </div>
+
+    <!-- Error state -->
+    <div id="error-banner" class="error-banner hidden">
+      <p id="error-msg"></p>
+      <button id="error-dismiss" class="error-dismiss">&times;</button>
+    </div>
+
+    <!-- Main weather content (hidden until data loads) -->
+    <main id="weather-content" class="weather-content hidden">
+
+      <!-- Current weather hero -->
+      <section class="current-weather glass-card animate-in" id="current-section">
+        <div class="current-left">
+          <p class="current-location" id="current-location"></p>
+          <p class="current-date" id="current-date"></p>
+          <div class="current-temp-row">
+            <span class="weather-emoji" id="current-emoji"></span>
+            <span class="current-temp" id="current-temp"></span>
+          </div>
+          <p class="current-desc" id="current-desc"></p>
+          <p class="current-feels" id="current-feels"></p>
+        </div>
+        <div class="current-right">
+          <div class="detail-pill" id="detail-humidity">
+            <span class="detail-icon">💧</span>
+            <div>
+              <span class="detail-label">Humidity</span>
+              <span class="detail-value" id="humidity-val"></span>
+            </div>
+          </div>
+          <div class="detail-pill" id="detail-wind">
+            <span class="detail-icon">💨</span>
+            <div>
+              <span class="detail-label">Wind</span>
+              <span class="detail-value" id="wind-val"></span>
+            </div>
+          </div>
+          <div class="detail-pill" id="detail-precip">
+            <span class="detail-icon">🌧️</span>
+            <div>
+              <span class="detail-label">Precipitation</span>
+              <span class="detail-value" id="precip-val"></span>
+            </div>
+          </div>
+          <div class="detail-pill" id="detail-sunrise">
+            <span class="detail-icon">🌅</span>
+            <div>
+              <span class="detail-label">Sunrise</span>
+              <span class="detail-value" id="sunrise-val"></span>
+            </div>
+          </div>
+          <div class="detail-pill" id="detail-sunset">
+            <span class="detail-icon">🌇</span>
+            <div>
+              <span class="detail-label">Sunset</span>
+              <span class="detail-value" id="sunset-val"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hourly forecast -->
+      <section class="forecast-section glass-card animate-in" id="hourly-section">
+        <h2 class="section-title">Hourly Forecast</h2>
+        <div class="hourly-scroll" id="hourly-scroll"></div>
+      </section>
+
+      <!-- 7-day forecast -->
+      <section class="forecast-section glass-card animate-in" id="daily-section">
+        <h2 class="section-title">7-Day Forecast</h2>
+        <div class="daily-grid" id="daily-grid"></div>
+      </section>
+
+    </main>
+
+    <!-- Welcome state (shown before search) -->
+    <section id="welcome" class="welcome animate-in">
+      <div class="welcome-emoji">🌤️</div>
+      <h2>Welcome to SkyPulse</h2>
+      <p>Search for any city above to see current conditions, hourly updates, and a 7-day forecast.</p>
+    </section>
+
+    <footer class="footer" id="footer">
+      <p>Powered by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · Deployed on Azure</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
